@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class PersoonFormulier {
 
-    public static Persoon persoonBuilder(){
+    public static Persoon persoonBuilder() throws PersoonInvoerException{
 
         Scanner tekstInvoer = new Scanner(System.in);
 
@@ -20,7 +20,11 @@ public class PersoonFormulier {
         LocalDate geboortedatum = LocalDate.parse(datumAlsString);
 
         Persoon newPersoon = new Persoon();
-        newPersoon.setVoornaam(voornaam);
+        if(voornaam.length() >= 2) {
+            newPersoon.setVoornaam(voornaam);
+        }else {
+            throw new PersoonInvoerException("Voornaam niet lang genoeg");
+        }
         newPersoon.setAchternaam(achternaam);
         newPersoon.setGeboortedatum(geboortedatum);
 
